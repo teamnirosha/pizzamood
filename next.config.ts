@@ -25,6 +25,15 @@ const legacy: [string, string][] = [
   ["/partnership-plans", "/investment"],
   ["/what-we-provide", "/support"],
   ["/why-pizzaloot", "/franchise"],
+  // Legacy indexed location URLs
+  ["/locations/pcmc/chinchwad", "/locations/pune/pimpri"],
+  ["/locations/pcmc", "/locations/pune/pimpri"],
+  ["/locations/pcmc/:path*", "/locations/pune/pimpri"],
+  ["/locations/pune/hinjewadi", "/locations/pune/hinjawadi"],
+  ["/locations/pune/karve-nagar", "/locations"],
+  ["/locations/pune/kharadi", "/locations"],
+  ["/locations/mumbai/andheri-west", "/locations"],
+  ["/locations/mumbai/malad-west", "/locations"],
 ];
 
 const nextConfig: NextConfig = {

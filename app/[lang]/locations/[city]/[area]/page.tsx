@@ -1,7 +1,8 @@
 import { pricingHeadline } from "@/lib/pricing";
 import { Metadata } from "next";
 import Link from "@/app/components/LocalizedLink";
-import { notFound } from "next/navigation";
+import { notFound, permanentRedirect } from "next/navigation";
+import { LOCATION_REDIRECTS } from "@/lib/locationRedirects";
 import {
   MapPin,
   Phone,
@@ -32,9 +33,14 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   const { lang, city, area } = await params;
   if (!hasLocale(lang)) return {};
   const t = (await getDictionary(lang)).locations;
-  const location = await getLocationBySlug(`${city}/${area}`);
+  const slug = `${city}/${area}`.toLowerCase();
+  const location = await getLocationBySlug(slug);
 
   if (!location) {
+    const target = LOCATION_REDIRECTS[slug];
+    if (target) {
+      permanentRedirect(localePath(lang, target));
+    }
     return {
       title: t.notFoundTitle,
     };
@@ -72,10 +78,14 @@ export default async function LocationDetailPage({ params }: PageProps) {
   if (!hasLocale(lang)) notFound();
   const t = (await getDictionary(lang)).locations;
   const ts = t.store;
-  const slug = `${city}/${area}`;
+  const slug = `${city}/${area}`.toLowerCase();
   const location = await getLocationBySlug(slug);
 
   if (!location) {
+    const target = LOCATION_REDIRECTS[slug];
+    if (target) {
+      permanentRedirect(localePath(lang, target));
+    }
     notFound();
   }
 

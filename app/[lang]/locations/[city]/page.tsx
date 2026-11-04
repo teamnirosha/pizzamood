@@ -1,6 +1,6 @@
 import { Metadata } from "next";
 import Link from "@/app/components/LocalizedLink";
-import { notFound } from "next/navigation";
+import { notFound, permanentRedirect } from "next/navigation";
 import { MapPin, ChevronRight } from "lucide-react";
 import { getLocations } from "@/lib/db";
 import { menuPhrase } from "@/lib/menu";
@@ -24,7 +24,12 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   if (!hasLocale(lang)) return {};
   const t = await getDictionary(lang);
   const stores = await getCityStores(city);
-  if (!stores.length) return { title: t.locations.cityFallbackTitle };
+  if (!stores.length) {
+    if (city.toLowerCase() === "pcmc") {
+      permanentRedirect(localePath(lang, "/locations/pune/pimpri"));
+    }
+    return { title: t.locations.cityFallbackTitle };
+  }
   const c = cityName(stores[0].city, lang);
   const v = { city: c, cityEn: stores[0].city.toLowerCase(), n: stores.length, areas: stores.slice(0, 5).map((s) => areaName(s.area, lang)).join(", ") };
   const title = fill(t.locations.city.title, v);
@@ -44,7 +49,12 @@ export default async function CityPage({ params }: PageProps) {
   if (!hasLocale(lang)) notFound();
   const t = (await getDictionary(lang)).locations;
   const stores = await getCityStores(city);
-  if (!stores.length) notFound();
+  if (!stores.length) {
+    if (city.toLowerCase() === "pcmc") {
+      permanentRedirect(localePath(lang, "/locations/pune/pimpri"));
+    }
+    notFound();
+  }
   const name = cityName(stores[0].city, lang);
   const v = { city: name, n: stores.length };
 
