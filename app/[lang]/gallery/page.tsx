@@ -8,10 +8,30 @@ import { alternatesFor, ogLocale } from "@/lib/i18n/seo";
 const galleryCategories = [
   {
     images: [
-      { url: "https://images.unsplash.com/photo-1513104890138-7c749659a591?auto=format&fit=crop&w=1000&q=80" },
-      { url: "https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?auto=format&fit=crop&w=1000&q=80" },
-      { url: "https://images.unsplash.com/photo-1534308983496-4fabb1a015ee?auto=format&fit=crop&w=1000&q=80" },
-      { url: "https://images.unsplash.com/photo-1619860860774-1e2e17343432?auto=format&fit=crop&w=1000&q=80" },
+      { url: "/images/optimized/pizza-platter.webp" },
+      { url: "/images/optimized/cheesy-garlic-bread.webp" },
+    ],
+  },
+  {
+    images: [
+      { url: "/images/optimized/crispy-fried-momos.webp" },
+      { url: "/images/optimized/gravy-chilli-momos.webp" },
+      { url: "/images/optimized/kurkure-crunchy-momos.webp" },
+    ],
+  },
+  {
+    images: [
+      { url: "/images/optimized/signature-cheese-burger.webp" },
+      { url: "/images/optimized/burger-platter.webp" },
+      { url: "/images/optimized/peri-peri-fries.webp" },
+      { url: "/images/optimized/classic-salted-fries.webp" },
+    ],
+  },
+  {
+    images: [
+      { url: "/images/optimized/strawberry-watermelon-mojito.webp" },
+      { url: "/images/optimized/berry-mint-cooler.webp" },
+      { url: "/images/optimized/chocolate-thick-shake.webp" },
     ],
   },
   {

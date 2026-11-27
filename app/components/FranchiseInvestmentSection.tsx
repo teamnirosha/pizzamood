@@ -217,7 +217,7 @@ export default function FranchiseInvestmentSection() {
             >
               <div className="relative w-full h-full drop-shadow-2xl">
                 <Image
-                  src="/pizza-board.jpg"
+                  src="/pizza-board.webp"
                   alt={c.pizzaAlt}
                   fill
                   sizes="(max-width: 1024px) 0px, 460px"

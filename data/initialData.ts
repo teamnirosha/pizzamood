@@ -48,8 +48,8 @@ export const initialLocations: OutletLocation[] = [
       { day: "Sunday", isClosed: false, openingTime: "5:00 PM", closingTime: "11:00 PM" },
     ],
     images: [
-      { url: "https://images.unsplash.com/photo-1513104890138-7c749659a591?auto=format&fit=crop&w=1000&q=80", alt: "Best pizza in Bavdhan, Pune at Pizza Mood" },
-      { url: "https://images.unsplash.com/photo-1568901346375-23c9450c58cd?auto=format&fit=crop&w=1000&q=80", alt: "Burgers at Pizza Mood Bavdhan" },
+      { url: "/images/optimized/pizza-platter.webp", alt: "Best pizza in Bavdhan, Pune at Pizza Mood" },
+      { url: "/images/optimized/signature-cheese-burger.webp", alt: "Burgers at Pizza Mood Bavdhan" },
     ],
     model: "cafe",
     menuCategories: ["pizza", "burgers", "momos", "cold-coffee", "shakes", "fries"],

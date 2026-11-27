@@ -42,7 +42,10 @@ export const pages = {
     h1: "Pizza Mood Photo Gallery",
     sub: "A glimpse into our appetizing menu items, modern QSR store designs, and store launches.",
     categories: [
-      { title: "Pizzas & Fast Food", images: ["Fresh Cheese Burst Pizza", "Tandoori Paneer Special", "Triple Cheese Melt Crust", "Stuffed Garlic Bread"] },
+      { title: "Signature Pizzas & Garlic Bread", images: ["Signature Double Cheese Pizza Platter", "Cheesy Baked Garlic Bread"] },
+      { title: "Crispy & Gravy Momos", images: ["Golden Fried Momos with Chutney & Mayo", "Tossed Chilli Gravy Momos", "Crispy Kurkure Crunch Momos"] },
+      { title: "Burgers & Crispy Sides", images: ["Signature Cheese Burst Burger", "Gourmet Burger Platter with Dips", "Spicy Peri-Peri French Fries", "Classic Golden French Fries"] },
+      { title: "Beverages & Thick Shakes", images: ["Sparkling Strawberry Mint Mojito", "Chilled Berry Mint Cooler", "Rich Belgian Chocolate Thick Shake"] },
       { title: "Franchise Outlets & Stores", images: ["Pizza Mood Store Front", "Takeaway Counter", "Viman Nagar Student Seating"] },
       { title: "Kitchen & Operations", images: ["Commercial Oven Baking", "Packaging & Delivery Prep"] },
     ],

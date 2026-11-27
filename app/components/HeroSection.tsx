@@ -19,21 +19,24 @@ import {
   whatsappLink,
 } from "@/lib/usps";
 
-// Fixed width AND height per use: identical intrinsic sizes keep later slides from registering as a new (larger) LCP candidate, and keep files small.
-const unsplash = (id: string, w: number, h: number, q: number) =>
-  `https://images.unsplash.com/${id}?auto=format&fit=crop&w=${w}&h=${h}&q=${q}`;
-
-const IMG_IDS = [
-  "photo-1513104890138-7c749659a591",
-  "photo-1568901346375-23c9450c58cd",
-  "photo-1625220194771-7ebdea0b70b9",
-  "photo-1461023058943-07fcbe16d735",
-  "photo-1572490122747-3968b75cc699",
-  "photo-1573080496219-bb080dd4f877",
+// Real optimized food images matching the 6 hero rotating menu items: Pizza, Burgers, Momos, Cold Drinks/Mojito, Shakes, Fries
+const MENU_IMGS = [
+  "/images/optimized/pizza-platter.webp",
+  "/images/optimized/signature-cheese-burger.webp",
+  "/images/optimized/crispy-fried-momos.webp",
+  "/images/optimized/strawberry-watermelon-mojito.webp",
+  "/images/optimized/chocolate-thick-shake.webp",
+  "/images/optimized/peri-peri-fries.webp",
 ];
-// Soft 12%-opacity backdrop needs very little detail; the card image is what visitors look at.
-const BG_IMGS = IMG_IDS.map((id) => unsplash(id, 480, 640, 40));
-const MENU_IMGS = IMG_IDS.map((id) => unsplash(id, 800, 920, 70));
+// Soft 12%-opacity backdrop uses smaller thumbnails
+const BG_IMGS = [
+  "/images/optimized/pizza-platter-thumb.webp",
+  "/images/optimized/signature-cheese-burger-thumb.webp",
+  "/images/optimized/crispy-fried-momos-thumb.webp",
+  "/images/optimized/strawberry-watermelon-mojito-thumb.webp",
+  "/images/optimized/chocolate-thick-shake-thumb.webp",
+  "/images/optimized/peri-peri-fries-thumb.webp",
+];
 
 export default function HeroSection() {
   const { lang, t } = useLocale();

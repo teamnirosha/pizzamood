@@ -41,5 +41,9 @@ yarn-error.log*
 *.tsbuildinfo
 next-env.d.ts
 
+# raw camera originals (tracked in optimized webp/avif)
+public/images/_DSC*
+
+
 # runtime lead data (contains personal info)
 /data/enquiries.json

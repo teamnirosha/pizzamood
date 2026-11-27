@@ -71,7 +71,7 @@ export default function SupplyChain() {
           <div className="relative overflow-hidden rounded-[2rem] bg-orange-100">
 
             <img loading="lazy" decoding="async"
-              src="/images/pizzaloot-story.jpg"
+              src="/images/optimized/pizza-platter.webp"
               alt={c.imgAlt}
               className="h-[380px] w-full object-cover sm:h-[480px]"
             />

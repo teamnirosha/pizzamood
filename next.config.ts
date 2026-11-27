@@ -19,7 +19,7 @@ const cspHeader = `
 // Old URLs that used to be redirect pages (now outside app/[lang]). Both languages keep working.
 const legacy: [string, string][] = [
   ["/location", "/locations"],
-  ["/menu", "/franchise"],
+  ["/menu", "/gallery"],
   ["/story", "/franchise"],
   ["/success-stories", "/franchise"],
   ["/partnership-plans", "/investment"],

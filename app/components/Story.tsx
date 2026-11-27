@@ -40,7 +40,7 @@ const PizzalootStory = () => {
 
               <div className="relative aspect-[4/3]">
                 <Image
-                  src="/images/pizzaloot-story.jpg"
+                  src="/images/optimized/pizza-platter.webp"
                   alt={c.imgAlt}
                   fill
                   className="object-cover transition duration-500 hover:scale-105"
