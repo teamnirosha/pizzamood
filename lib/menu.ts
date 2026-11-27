@@ -5,8 +5,8 @@ export const MENU_CATEGORIES = [
   { id: "pizza", label: "Pizza", name: "Cheese Burst Pizza", description: "Hand-tossed pizza with 100% mozzarella and a molten cheese-burst crust.", badge: "Bestseller", image: "/images/optimized/pizza-platter.webp" },
   { id: "burgers", label: "Burgers", name: "Loaded Burgers", description: "Juicy double-patty burgers with fresh veggies and house sauces.", badge: "Crowd Favourite", image: "/images/optimized/signature-cheese-burger.webp" },
   { id: "momos", label: "Momos", name: "Steamed & Tandoori Momos", description: "Soft steamed momos and smoky tandoori momos with spicy chutney.", badge: "Street Classic", image: "/images/optimized/crispy-fried-momos.webp" },
-  { id: "cold-coffee", label: "Cold Coffee", name: "Cold Coffee", description: "Thick, creamy iced cold coffee.", badge: "Cafe Favourite", image: "/images/optimized/strawberry-watermelon-mojito.webp" },
-  { id: "shakes", label: "Shakes", name: "Thick Shakes", description: "Oreo and chocolate thick shakes, served chilled.", badge: "Must Try", image: "/images/optimized/chocolate-thick-shake.webp" },
+  { id: "cold-coffee", label: "Cold Coffee", name: "Cold Coffee", description: "Thick, creamy iced cold coffee.", badge: "Cafe Favourite", image: "/images/optimized/chocolate-thick-shake.webp" },
+  { id: "shakes", label: "Shakes", name: "Thick Shakes", description: "Oreo and chocolate thick shakes, served chilled.", badge: "Must Try", image: "/images/optimized/strawberry-watermelon-mojito.webp" },
   { id: "fries", label: "Fries", name: "Crispy Fries", description: "Golden fries tossed in peri-peri masala.", badge: "Snack Hit", image: "/images/optimized/peri-peri-fries.webp" },
 ] as const;
 

@@ -1,10 +1,28 @@
 "use client";
 
+import { useState, useEffect } from "react";
 import Link from "@/app/components/LocalizedLink";
 import { Phone, MessageSquare, Clock, ArrowRight } from "lucide-react";
 import { OutletLocation } from "@/types";
 import { useLocale } from "./LocaleProvider";
 import { fill, place } from "./homeI18n";
+
+const REAL_OUTLET_IMAGES = [
+  "/images/optimized/pizza-platter.webp",
+  "/images/optimized/crispy-fried-momos.webp",
+  "/images/optimized/signature-cheese-burger.webp",
+  "/images/optimized/cheesy-garlic-bread.webp",
+  "/images/optimized/gravy-chilli-momos.webp",
+  "/images/optimized/kurkure-crunchy-momos.webp",
+  "/images/optimized/burger-platter.webp",
+  "/images/optimized/peri-peri-fries.webp",
+  "/images/optimized/real-pizza-board.webp",
+];
+
+function getRandomDistinctImages(count: number): string[] {
+  const shuffled = [...REAL_OUTLET_IMAGES].sort(() => 0.5 - Math.random());
+  return shuffled.slice(0, count);
+}
 
 interface OutletShowcaseProps {
   locations: OutletLocation[];
@@ -15,6 +33,17 @@ export default function OutletShowcase({ locations }: OutletShowcaseProps) {
   const o = t.home.outlets;
   const name = (loc: OutletLocation) => loc.name.replace(loc.area, place(t, loc.area));
   const featured = locations.slice(0, 3);
+
+  // Default to 3 distinct real images on initial render, shuffle uniquely on refresh/mount
+  const [randomImages, setRandomImages] = useState<string[]>([
+    REAL_OUTLET_IMAGES[0],
+    REAL_OUTLET_IMAGES[1],
+    REAL_OUTLET_IMAGES[2],
+  ]);
+
+  useEffect(() => {
+    setRandomImages(getRandomDistinctImages(featured.length));
+  }, [featured.length]);
 
   return (
     <section className="py-20 bg-slate-50 border-t border-slate-200">
@@ -43,7 +72,7 @@ export default function OutletShowcase({ locations }: OutletShowcaseProps) {
 
         {/* Location Cards */}
         <div className="mt-12 grid grid-cols-1 md:grid-cols-3 gap-8">
-          {featured.map((loc) => (
+          {featured.map((loc, idx) => (
             <div
               key={loc.id}
               className="group overflow-hidden rounded-3xl border border-slate-200 bg-white shadow-lg transition hover:-translate-y-1 hover:shadow-2xl"
@@ -51,7 +80,7 @@ export default function OutletShowcase({ locations }: OutletShowcaseProps) {
               {/* Image Header */}
               <div className="relative h-56 w-full overflow-hidden bg-slate-900">
                 <img loading="lazy" decoding="async"
-                  src={loc.images[0]?.url || "/images/optimized/pizza-platter.webp"}
+                  src={randomImages[idx] || REAL_OUTLET_IMAGES[idx % REAL_OUTLET_IMAGES.length]}
                   alt={name(loc)}
                   className="h-full w-full object-cover transition duration-500 group-hover:scale-105"
                 />

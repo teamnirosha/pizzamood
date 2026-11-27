@@ -19,13 +19,13 @@ import {
   whatsappLink,
 } from "@/lib/usps";
 
-// Real optimized food images matching the 6 hero rotating menu items: Pizza, Burgers, Momos, Cold Drinks/Mojito, Shakes, Fries
+// Real optimized food images matching the 6 hero rotating menu items: Pizza, Burgers, Momos, Cold Drinks/Coffee, Shakes, Fries
 const MENU_IMGS = [
   "/images/optimized/pizza-platter.webp",
   "/images/optimized/signature-cheese-burger.webp",
   "/images/optimized/crispy-fried-momos.webp",
-  "/images/optimized/strawberry-watermelon-mojito.webp",
   "/images/optimized/chocolate-thick-shake.webp",
+  "/images/optimized/strawberry-watermelon-mojito.webp",
   "/images/optimized/peri-peri-fries.webp",
 ];
 // Soft 12%-opacity backdrop uses smaller thumbnails
@@ -33,8 +33,8 @@ const BG_IMGS = [
   "/images/optimized/pizza-platter-thumb.webp",
   "/images/optimized/signature-cheese-burger-thumb.webp",
   "/images/optimized/crispy-fried-momos-thumb.webp",
-  "/images/optimized/strawberry-watermelon-mojito-thumb.webp",
   "/images/optimized/chocolate-thick-shake-thumb.webp",
+  "/images/optimized/strawberry-watermelon-mojito-thumb.webp",
   "/images/optimized/peri-peri-fries-thumb.webp",
 ];
 
