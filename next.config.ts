@@ -37,6 +37,10 @@ const legacy: [string, string][] = [
 ];
 
 const nextConfig: NextConfig = {
+  compress: true,
+  experimental: {
+    optimizePackageImports: ["lucide-react"],
+  },
   async redirects() {
     return legacy.flatMap(([from, to]) => [
       { source: from, destination: to, permanent: true },
@@ -45,6 +49,15 @@ const nextConfig: NextConfig = {
   },
   async headers() {
     return [
+      {
+        source: "/images/:path*",
+        headers: [
+          {
+            key: "Cache-Control",
+            value: "public, max-age=31536000, immutable",
+          },
+        ],
+      },
       {
         source: "/:path*",
         headers: [

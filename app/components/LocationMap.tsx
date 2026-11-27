@@ -4,6 +4,7 @@ import { useEffect, useState, useRef, useCallback } from "react";
 import Link from "@/app/components/LocalizedLink";
 import { Search, Navigation, Phone, Clock, ArrowRight, ShieldAlert, X, MapPin, Plus, Minus, RotateCcw } from "lucide-react";
 import type * as LeafletType from "leaflet";
+import "leaflet/dist/leaflet.css";
 import { OutletLocation } from "@/types";
 import { localePath } from "@/lib/i18n";
 import { useLocale } from "./LocaleProvider";
@@ -39,6 +40,31 @@ export default function LocationMap({
   const [selectedCity, setSelectedCity] = useState("All");
   const [geoError, setGeoError] = useState("");
   const [isLocating, setIsLocating] = useState(false);
+  const [isNearViewport, setIsNearViewport] = useState(false);
+
+  // Lazy-load map only when scrolled near the map wrapper
+  useEffect(() => {
+    if (typeof window === "undefined" || !mapWrapperRef.current) return;
+    if (isNearViewport) return;
+
+    if (!("IntersectionObserver" in window)) {
+      setIsNearViewport(true);
+      return;
+    }
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        if (entries.some((e) => e.isIntersecting)) {
+          setIsNearViewport(true);
+          observer.disconnect();
+        }
+      },
+      { rootMargin: "350px" }
+    );
+
+    observer.observe(mapWrapperRef.current);
+    return () => observer.disconnect();
+  }, [isNearViewport]);
 
   // Wheel scroll chaining: allows parent page to scroll when list reaches top or bottom
   const handleListWheel = (e: React.WheelEvent<HTMLDivElement>) => {
@@ -150,9 +176,9 @@ export default function LocationMap({
     }
   }, [selectedLocationId, locations, selectedLocId, focusLocation]);
 
-  // Leaflet map initialization
+  // Leaflet map initialization (deferred until near viewport)
   useEffect(() => {
-    if (typeof window === "undefined" || !mapContainerRef.current) return;
+    if (typeof window === "undefined" || !mapContainerRef.current || !isNearViewport) return;
 
     let isMounted = true;
 
@@ -249,7 +275,7 @@ export default function LocationMap({
     return () => {
       isMounted = false;
     };
-  }, [filteredLocations, selectedLocId, focusLocation, locations, lang, popupOpen, popupView]);
+  }, [filteredLocations, selectedLocId, focusLocation, locations, lang, popupOpen, popupView, isNearViewport]);
 
   // Touch gesture listener on map container for two-finger drag handling
   useEffect(() => {

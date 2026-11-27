@@ -10,7 +10,15 @@ import OutletShowcase from "@/app/components/OutletShowcase";
 import { SHOW_TESTIMONIALS } from "@/lib/flags";
 import TestimonialSection from "@/app/components/TestimonialSection";
 import HomeFAQ from "@/app/components/HomeFAQ";
-import LocationMap from "@/app/components/LocationMap";
+import dynamic from "next/dynamic";
+
+const LocationMap = dynamic(() => import("@/app/components/LocationMap"), {
+  loading: () => (
+    <div className="h-[520px] w-full rounded-3xl bg-slate-100 animate-pulse flex items-center justify-center text-slate-400 font-bold">
+      Loading map...
+    </div>
+  ),
+});
 import { notFound } from "next/navigation";
 import { hasLocale, LOCALES } from "@/lib/i18n";
 import { getDictionary } from "@/lib/i18n/getDictionary";

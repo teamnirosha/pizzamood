@@ -9,7 +9,7 @@ import "@/app/globals.css";
 import Navbar from "@/app/components/Navbar";
 import Footer from "@/app/components/Footer";
 import Script from "next/script";
-import { preconnect } from "react-dom";
+import { preload } from "react-dom";
 import { baseUrl } from "@/lib/seo";
 
 // Poppins covers both Latin and Devanagari (Marathi), so one font serves both languages.
@@ -45,7 +45,7 @@ export default async function RootLayout({ children, params }: { children: React
   const { lang } = await params;
   if (!hasLocale(lang)) notFound();
   const t = await getDictionary(lang);
-  preconnect("https://images.unsplash.com");
+  preload("/images/optimized/pizza-platter.webp", { as: "image", fetchPriority: "high" });
 
   return (
     <html

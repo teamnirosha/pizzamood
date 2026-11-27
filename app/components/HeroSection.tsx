@@ -8,7 +8,8 @@ import {
   TrendingUp,
   MessageCircle,
 } from "lucide-react";
-import FranchiseModal from "./FranchiseModal";
+import dynamic from "next/dynamic";
+const FranchiseModal = dynamic(() => import("./FranchiseModal"), { ssr: false });
 import PricingCards from "./PricingCards";
 import { useLocale } from "./LocaleProvider";
 import { fill, pricingHeadline, splitGraphemes } from "./homeI18n";
@@ -88,7 +89,8 @@ export default function HeroSection() {
             width={480}
             height={640}
             decoding="async"
-            fetchPriority={i === 0 ? "high" : "low"}
+            fetchPriority="low"
+            loading="lazy"
             className={`hero-slide absolute inset-0 h-full w-full object-cover blur-[2px] ${i === wordIdx ? (ready ? "active" : "static") : ""}`}
           />
         ))}
@@ -192,6 +194,7 @@ export default function HeroSection() {
                     height={920}
                     decoding="async"
                     fetchPriority={i === 0 ? "high" : "low"}
+                    loading={i === 0 ? "eager" : "lazy"}
                     className={`hero-slide h-[460px] w-full object-cover ${i === wordIdx ? (ready ? "active" : "static") : "absolute inset-0"}`}
                   />
                 ))}

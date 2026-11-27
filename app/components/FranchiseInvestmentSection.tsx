@@ -10,7 +10,8 @@ import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { benefitItemsData } from "@/app/data/franchiseInvestmentData";
 import { fill, lakhOf, pricingVars } from "@/app/data/i18nHelpers";
 import { useLocale } from "./LocaleProvider";
-import FranchiseModal from "./FranchiseModal";
+import dynamic from "next/dynamic";
+const FranchiseModal = dynamic(() => import("./FranchiseModal"), { ssr: false });
 
 import { MODEL_BY_ID } from "@/lib/pricing";
 import { SHOW_TESTIMONIALS } from "@/lib/flags";
@@ -65,12 +66,14 @@ export default function FranchiseInvestmentSection() {
       typeof window !== "undefined" &&
       window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-    if (prefersReducedMotion || !sectionRef.current) {
+    const isMobile =
+      typeof window !== "undefined" &&
+      (window.innerWidth < 1024 || window.matchMedia("(pointer: coarse)").matches);
+
+    if (prefersReducedMotion || isMobile || !sectionRef.current) {
       setCounterStarted(true);
       return;
     }
-
-    const isMobile = window.innerWidth < 1024;
 
     const ctx = gsap.context(() => {
       // 1. Fade & reveal Left Content

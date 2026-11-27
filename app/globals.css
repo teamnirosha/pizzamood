@@ -1,5 +1,4 @@
 @import "tailwindcss";
-@import "leaflet/dist/leaflet.css";
 
 /* Poppins reads heavier than the old font, so heavy weights step down. Only 400, 600 and 700 are loaded to keep font downloads small. */
 @theme {
