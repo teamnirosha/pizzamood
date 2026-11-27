@@ -240,13 +240,13 @@ export default function FranchiseInvestmentSection() {
 
             {/* Main Heading */}
             <div className="space-y-1.5 relative z-10">
-              <h1 className="text-2xl xs:text-3xl sm:text-4xl lg:text-5xl font-black text-[#101A35] dark:text-white tracking-tight leading-[1.15] break-words">
+              <h2 className="text-2xl xs:text-3xl sm:text-4xl lg:text-5xl font-black text-[#101A35] dark:text-white tracking-tight leading-[1.15] break-words">
                 {fill(c.startWith, { lakh: lakhOf(t, MODEL_BY_ID[activeModel].total) })}
-              </h1>
+              </h2>
               <div className="relative inline-block max-w-full pb-1.5">
-                <h2 className="text-2xl xs:text-3xl sm:text-4xl lg:text-5xl font-black text-[#079FE8] tracking-tight leading-[1.15] break-words">
+                <span className="block text-2xl xs:text-3xl sm:text-4xl lg:text-5xl font-black text-sky-700 tracking-tight leading-[1.15] break-words">
                   {activeModel === "kiosk" ? c.kioskFormat : c.cafeFormat}
-                </h2>
+                </span>
                 {/* Yellow accent underline curve */}
                 <svg className="w-full max-w-[260px] sm:max-w-full h-2.5 sm:h-3 text-[#FFD21C] absolute bottom-0 left-0 pointer-events-none" viewBox="0 0 200 20" fill="none">
                   <path d="M5 12 Q 100 22 195 8" stroke="currentColor" strokeWidth="4" strokeLinecap="round" />

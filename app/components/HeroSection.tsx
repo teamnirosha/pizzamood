@@ -51,7 +51,7 @@ export default function HeroSection() {
 
   useEffect(() => {
     let t: ReturnType<typeof setTimeout>;
-    const go = () => { t = setTimeout(() => setReady(true), 1000); };
+    const go = () => { t = setTimeout(() => setReady(true), 3500); };
     if (document.readyState === "complete") go();
     else window.addEventListener("load", go, { once: true });
     return () => { window.removeEventListener("load", go); clearTimeout(t); };
@@ -66,7 +66,7 @@ export default function HeroSection() {
         setWordIdx((i) => (i + 1) % MENU_IMGS.length);
         setLeaving(false);
       }, 450);
-    }, 3200);
+    }, 4000);
     return () => {
       clearInterval(timer);
       clearTimeout(swap);
@@ -76,25 +76,27 @@ export default function HeroSection() {
 
   return (
     <section className="relative overflow-hidden bg-gradient-to-b from-sky-50/70 via-white to-slate-50 pt-10 pb-20 lg:pt-16 lg:pb-28">
-      {/* Product background, crossfades with the headline word */}
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-0 opacity-[0.12]"
-      >
-        {MENU_ITEMS.map((m, i) => (i === 0 || ready) && (
-          <img
-            key={m.word}
-            src={m.bg}
-            alt=""
-            width={480}
-            height={640}
-            decoding="async"
-            fetchPriority="low"
-            loading="lazy"
-            className={`hero-slide absolute inset-0 h-full w-full object-cover blur-[2px] ${i === wordIdx ? (ready ? "active" : "static") : ""}`}
-          />
-        ))}
-      </div>
+      {/* Product background, crossfades with the headline word (deferred to desktop only after load to preserve LCP) */}
+      {ready && (
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0 opacity-[0.12] hidden md:block"
+        >
+          {MENU_ITEMS.map((m, i) => (
+            <img
+              key={m.word}
+              src={m.bg}
+              alt=""
+              width={240}
+              height={320}
+              decoding="async"
+              fetchPriority="low"
+              loading="lazy"
+              className={`hero-slide absolute inset-0 h-full w-full object-cover blur-[2px] ${i === wordIdx ? "active" : ""}`}
+            />
+          ))}
+        </div>
+      )}
       <div className="absolute inset-0 bg-gradient-to-b from-white/60 via-white/80 to-slate-50" />
 
       {/* Subtle Background Accent Blobs */}
@@ -152,7 +154,7 @@ export default function HeroSection() {
             <div className="flex flex-wrap items-center gap-4 pt-2">
               <button
                 onClick={() => setModalOpen(true)}
-                className="group flex items-center gap-2.5 rounded-full bg-sky-500 border-2 border-yellow-400 px-8 py-4 text-sm font-black uppercase tracking-wider text-white shadow-xl shadow-sky-500/30 transition hover:-translate-y-0.5 hover:bg-sky-600 active:translate-y-0"
+                className="group flex items-center gap-2.5 rounded-full bg-sky-600 border-2 border-yellow-400 px-8 py-4 text-sm font-black uppercase tracking-wider text-white shadow-xl shadow-sky-600/30 transition hover:-translate-y-0.5 hover:bg-sky-700 active:translate-y-0"
               >
                 {t.home.cta.getDetails}
                 <ArrowRight className="h-4 w-4 transition group-hover:translate-x-1" />
@@ -162,7 +164,7 @@ export default function HeroSection() {
                 href={whatsappLink()}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="flex items-center gap-2 rounded-full bg-emerald-500 px-7 py-4 text-sm font-black text-white shadow-xl shadow-emerald-500/30 transition hover:bg-emerald-600"
+                className="flex items-center gap-2 rounded-full bg-emerald-600 px-7 py-4 text-sm font-black text-white shadow-xl shadow-emerald-600/30 transition hover:bg-emerald-700"
               >
                 <MessageCircle className="h-4 w-4" /> {t.home.cta.whatsapp}
               </a>
@@ -209,12 +211,12 @@ export default function HeroSection() {
                     className="hero-caption flex items-center justify-between"
                   >
                     <div>
-                      <span className="text-[10px] font-black uppercase tracking-wider text-sky-600">
+                      <span className="text-[10px] font-black uppercase tracking-wider text-sky-700">
                         {item.tag}
                       </span>
-                      <h3 className="text-sm font-extrabold text-slate-900">
+                      <p className="text-sm font-extrabold text-slate-900">
                         {item.title}
-                      </h3>
+                      </p>
                     </div>
                     <span className="rounded-xl bg-yellow-400 px-3 py-1 text-xs font-black text-slate-900">
                       {h.highDemand}

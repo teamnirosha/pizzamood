@@ -68,8 +68,8 @@ export default function WhyPizzaMood() {
                 key={s.num}
                 className="group relative overflow-hidden rounded-3xl border border-slate-800 bg-slate-950 p-8 shadow-xl transition-all duration-300 hover:border-sky-500/50 hover:-translate-y-1"
               >
-                {/* Background Step Number */}
-                <div className="absolute top-4 right-6 text-6xl font-black text-slate-800/40 transition group-hover:text-sky-500/20">
+                {/* Background Step Number (decorative watermark) */}
+                <div aria-hidden="true" className="select-none pointer-events-none absolute top-4 right-6 text-6xl font-black text-slate-800/40 transition group-hover:text-sky-500/20">
                   {s.num}
                 </div>
 

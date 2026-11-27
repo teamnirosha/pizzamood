@@ -83,7 +83,7 @@ export default function HomeFAQ({ faqs }: HomeFAQProps) {
         <div className="mt-10 text-center">
           <Link
             href="/faq"
-            className="inline-flex items-center gap-2 text-xs font-black text-sky-600 hover:text-sky-700 uppercase tracking-wider"
+            className="inline-flex items-center gap-2 text-xs font-black text-sky-700 hover:text-sky-800 uppercase tracking-wider"
           >
             {f.viewAll} <ArrowRight className="h-4 w-4" />
           </Link>

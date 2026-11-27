@@ -8,7 +8,6 @@ import { LocaleProvider } from "@/app/components/LocaleProvider";
 import "@/app/globals.css";
 import Navbar from "@/app/components/Navbar";
 import Footer from "@/app/components/Footer";
-import Script from "next/script";
 import { preload } from "react-dom";
 import { baseUrl } from "@/lib/seo";
 
@@ -35,6 +34,7 @@ export const metadata: Metadata = {
 
 import SmoothScroll from "@/app/components/SmoothScroll";
 import WhatsAppBubble from "@/app/components/WhatsAppBubble";
+import Analytics from "@/app/components/Analytics";
 
 // The Measurement ID is public. Production-only default keeps local dev out of the data.
 const GA_ID = process.env.NEXT_PUBLIC_GA_ID ?? (process.env.NODE_ENV === "production" ? "G-ZK134KYTVR" : undefined);
@@ -61,14 +61,7 @@ export default async function RootLayout({ children, params }: { children: React
         </SmoothScroll>
         <WhatsAppBubble />
         </LocaleProvider>
-        {GA_ID && (
-          <>
-            <Script src={`https://www.googletagmanager.com/gtag/js?id=${GA_ID}`} strategy="lazyOnload" />
-            <Script id="ga4" strategy="lazyOnload">
-              {`window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}window.gtag=gtag;gtag('js',new Date());gtag('config','${GA_ID}');`}
-            </Script>
-          </>
-        )}
+        {GA_ID && <Analytics gaId={GA_ID} />}
       </body>
     </html>
   );

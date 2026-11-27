@@ -165,7 +165,7 @@ export const InvestmentTable: React.FC<InvestmentTableProps> = ({
                       {c.items[item.iconName].name}
                     </span>
                   </div>
-                  <span className="font-extrabold text-xs text-[#079FE8] bg-sky-50 px-2.5 py-1 rounded-md border border-sky-100 flex-shrink-0">
+                  <span className="font-extrabold text-xs text-sky-800 bg-sky-50 px-2.5 py-1 rounded-md border border-sky-200 flex-shrink-0">
                     {item.formattedAmount}
                   </span>
                 </div>

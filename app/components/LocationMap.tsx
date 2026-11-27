@@ -463,7 +463,7 @@ export default function LocationMap({
               onClick={handleNearMe}
               disabled={isLocating}
               type="button"
-              className="flex-1 sm:flex-initial inline-flex items-center justify-center gap-1.5 rounded-xl sm:rounded-2xl bg-sky-500 border border-yellow-400 px-4 py-2 text-xs font-black text-white shadow-md shadow-sky-500/20 transition hover:bg-sky-600 active:scale-95 disabled:opacity-50 cursor-pointer text-center"
+              className="flex-1 sm:flex-initial inline-flex items-center justify-center gap-1.5 rounded-xl sm:rounded-2xl bg-sky-600 border border-yellow-400 px-4 py-2 text-xs font-black text-white shadow-md shadow-sky-600/20 transition hover:bg-sky-700 active:scale-95 disabled:opacity-50 cursor-pointer text-center"
             >
               <Navigation className={`h-3.5 w-3.5 shrink-0 ${isLocating ? "animate-spin" : ""}`} />
               <span className="whitespace-nowrap">{isLocating ? m.locating : m.findNearMe}</span>
@@ -564,9 +564,9 @@ export default function LocationMap({
                   <div className="flex items-start justify-between gap-2">
                     <div className="flex items-center gap-2 min-w-0">
                       <span className="text-lg shrink-0">🍕</span>
-                      <h4 className="text-sm font-black text-slate-900 truncate leading-snug">
+                      <h3 className="text-sm font-black text-slate-900 truncate leading-snug">
                         {locName(loc)}
-                      </h4>
+                      </h3>
                     </div>
                     <div className="flex items-center gap-1 shrink-0">
                       {isSelected && (
@@ -589,7 +589,7 @@ export default function LocationMap({
                       <a
                         href={`tel:${loc.phone}`}
                         onClick={(e) => e.stopPropagation()}
-                        className="flex items-center gap-1 text-sky-600 hover:text-sky-700 hover:underline"
+                        className="flex items-center gap-1 text-sky-700 hover:text-sky-800 hover:underline"
                       >
                         <Phone className="h-3.5 w-3.5" /> {loc.phone}
                       </a>
@@ -615,7 +615,8 @@ export default function LocationMap({
                   <Link
                     href={`/locations/${loc.slug}`}
                     onClick={(e) => e.stopPropagation()}
-                    className="flex-1 inline-flex items-center justify-center gap-1.5 rounded-xl bg-sky-500 hover:bg-sky-600 py-2 px-3 text-xs font-extrabold text-white transition shadow-xs text-center active:scale-95"
+                    aria-label={`${locName(loc)} - ${m.viewStore}`}
+                    className="flex-1 inline-flex items-center justify-center gap-1.5 rounded-xl bg-sky-600 hover:bg-sky-700 py-2 px-3 text-xs font-extrabold text-white transition shadow-xs text-center active:scale-95"
                   >
                     {m.viewStore} <ArrowRight className="h-3.5 w-3.5" />
                   </Link>

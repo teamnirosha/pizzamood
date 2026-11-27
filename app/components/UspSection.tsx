@@ -33,7 +33,7 @@ export default function UspSection() {
             </div>
           ))}
           <div className="flex flex-col justify-center rounded-2xl border-2 border-red-300 bg-red-50 p-5">
-            <div className="text-xs font-black uppercase tracking-wider text-red-600">{s.limited}</div>
+            <div className="text-xs font-black uppercase tracking-wider text-red-700">{s.limited}</div>
             <p className="mt-1 text-base font-black text-slate-900">{t.home.exclusivity}</p>
           </div>
         </div>
@@ -44,7 +44,7 @@ export default function UspSection() {
             href={whatsappLink()}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center gap-2 rounded-full bg-emerald-500 px-7 py-4 text-sm font-black text-white shadow-xl shadow-emerald-500/30 transition hover:bg-emerald-600"
+            className="inline-flex items-center gap-2 rounded-full bg-emerald-600 px-7 py-4 text-sm font-black text-white shadow-xl shadow-emerald-600/30 transition hover:bg-emerald-700"
           >
             <MessageCircle className="h-4 w-4" /> {t.home.cta.whatsapp}
           </a>

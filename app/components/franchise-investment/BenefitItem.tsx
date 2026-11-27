@@ -23,9 +23,9 @@ export const BenefitItem: React.FC<BenefitItemProps> = ({ data }) => {
         <IconComponent className="w-4 h-4 sm:w-5 sm:h-5 transition-transform duration-300" />
       </div>
       <div className="min-w-0">
-        <h4 className="text-xs sm:text-sm font-extrabold text-[#101A35] dark:text-white leading-snug">
+        <h3 className="text-xs sm:text-sm font-extrabold text-[#101A35] dark:text-white leading-snug">
           {data.title}
-        </h4>
+        </h3>
         <p className="text-[11px] sm:text-xs text-slate-600 dark:text-slate-400 mt-0.5 sm:mt-1 leading-relaxed font-medium">
           {data.description}
         </p>

@@ -43,7 +43,7 @@ function LanguageSwitcher({ path }: { path: string }) {
           hrefLang={l.code}
           lang={l.code}
           aria-current={l.code === lang ? "true" : undefined}
-          className={`rounded-full px-3 py-1.5 transition ${l.code === lang ? "bg-sky-500 text-white shadow" : "text-slate-600 hover:text-slate-900"}`}
+          className={`rounded-full px-3 py-1.5 transition ${l.code === lang ? "bg-sky-700 text-white shadow font-black" : "text-slate-600 hover:text-slate-900"}`}
         >
           {l.label}
         </NextLink>

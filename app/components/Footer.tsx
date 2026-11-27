@@ -99,9 +99,9 @@ export default function Footer() {
                 </div>
                 <div className="flex items-start gap-2">
                   <Mail className="h-4 w-4 text-sky-400 shrink-0 mt-0.5" />
-                  <div>
-                    <a href="mailto:info@pizzamood.in" className="hover:text-white block font-bold text-sky-400">info@pizzamood.in</a>
-                    <a href="mailto:pizzamoodho@gmail.com" className="hover:text-white block text-slate-400 text-[11px]">pizzamoodho@gmail.com</a>
+                  <div className="flex flex-col gap-1.5">
+                    <a href="mailto:info@pizzamood.in" className="hover:text-white inline-block py-1 font-bold text-sky-400">info@pizzamood.in</a>
+                    <a href="mailto:pizzamoodho@gmail.com" className="hover:text-white inline-block py-1 text-slate-300 text-xs">pizzamoodho@gmail.com</a>
                   </div>
                 </div>
                 <div className="flex items-start gap-2">

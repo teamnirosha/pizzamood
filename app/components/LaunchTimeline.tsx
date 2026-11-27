@@ -34,7 +34,7 @@ export default function LaunchTimeline() {
                 <span className="inline-flex items-center gap-1 rounded-full bg-slate-900 px-3 py-1 text-xs font-black text-white">
                   <Clock className="h-3 w-3 text-yellow-400" /> {p.days}
                 </span>
-                <span className="text-xs font-extrabold text-slate-400">{fill(tl.step, { n: idx + 1 })}</span>
+                <span className="text-xs font-extrabold text-slate-600">{fill(tl.step, { n: idx + 1 })}</span>
               </div>
 
               <h3 className="mt-4 text-base font-black text-slate-900 leading-snug">{p.title}</h3>

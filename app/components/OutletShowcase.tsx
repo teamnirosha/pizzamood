@@ -116,7 +116,8 @@ export default function OutletShowcase({ locations }: OutletShowcaseProps) {
                 <div className="mt-6 flex items-center gap-3">
                   <Link
                     href={`/locations/${loc.slug}`}
-                    className="flex-1 text-center rounded-xl bg-sky-500 border border-yellow-400 py-3 text-xs font-extrabold text-white shadow-md shadow-sky-500/20 hover:bg-sky-600 transition"
+                    aria-label={`${name(loc)} - ${o.viewStore}`}
+                    className="flex-1 text-center rounded-xl bg-sky-600 border border-yellow-400 py-3 text-xs font-extrabold text-white shadow-md shadow-sky-600/20 hover:bg-sky-700 transition"
                   >
                     {o.viewStore}
                   </Link>

@@ -44,7 +44,7 @@ export default function SupportSection() {
                   <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-sky-500 text-white font-bold shadow-md shadow-sky-500/20">
                     <Icon className="h-6 w-6" />
                   </div>
-                  <span className="text-[11px] font-black uppercase tracking-wider text-sky-600">
+                  <span className="text-[11px] font-black uppercase tracking-wider text-sky-700">
                     {p.tag}
                   </span>
                 </div>
